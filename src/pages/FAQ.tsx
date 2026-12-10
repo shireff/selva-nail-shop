@@ -69,7 +69,7 @@ const FAQ = () => {
       id: 7,
       category: 'pricing',
       question: 'What are your prices for services?',
-      answer: 'Our prices vary depending on the service. Basic hard gel manicures start at £35, while more complex services with nail art can range from £50-£80. Please check our services page for detailed pricing.'
+      answer: 'Our prices vary depending on the service. Basic manicures start at EGP 180, and a full set with nail art ranges from EGP 520 to EGP 650. Please check our services page for detailed pricing.'
     },
     {
       id: 8,
