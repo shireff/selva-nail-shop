@@ -191,7 +191,7 @@ const Services = () => {
                     {/* Price and Duration */}
                     <div className="flex items-center justify-between mb-6">
                       <div className="flex items-center space-x-4">
-                        <span className="text-2xl font-bold text-purple-600">£{service.price}</span>
+                        <span className="text-2xl font-bold text-purple-600">EGP {service.price}</span>
                         <div className="flex items-center space-x-1 text-gray-500">
                           <Clock className="h-4 w-4" />
                           <span className="text-sm">{service.duration} min</span>
