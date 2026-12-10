@@ -1,3 +1,4 @@
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
@@ -7,7 +8,8 @@ interface Product {
   description: string;
   price: number;
   discountPrice?: number;
-  images: string[];
+  image?: string;
+  images?: string[];
   category: string;
   brand: string;
   inStock: boolean;
@@ -104,9 +106,22 @@ const productsSlice = createSlice({
       })
       .addCase(fetchProducts.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.products = action.payload.products;
-        state.categories = action.payload.categories;
-        state.brands = action.payload.brands;
+        const products: Product[] = (action.payload.products ?? []).map((product: Product) => ({
+          ...product,
+          images:
+            product.images && product.images.length > 0
+              ? product.images
+              : product.image
+              ? [product.image]
+              : [],
+        }));
+        state.products = products;
+        state.categories =
+          action.payload.categories ??
+          Array.from(new Set(products.map((product) => product.category).filter(Boolean)));
+        state.brands =
+          action.payload.brands ??
+          Array.from(new Set(products.map((product) => product.brand).filter(Boolean)));
       })
       .addCase(fetchProducts.rejected, (state, action) => {
         state.isLoading = false;
