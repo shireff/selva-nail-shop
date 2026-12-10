@@ -1,6 +1,14 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { getCartId } from "../../lib/cartId";
+
+const API_URL = "https://selva-server.vercel.app";
+
+const cartHeaders = () => ({
+  "Content-Type": "application/json",
+  "x-cart-id": getCartId(),
+});
 
 interface Product {
   _id: string;
@@ -45,9 +53,7 @@ export const fetchProducts = createAsyncThunk(
   "products/fetchAll",
   async (filters?: { category?: string; brand?: string; search?: string }) => {
     const params = new URLSearchParams(filters as any);
-    const response = await fetch(
-      `https://selva-server.vercel.app/api/products?${params}`
-    );
+    const response = await fetch(`${API_URL}/api/products?${params}`);
     return response.json();
   }
 );
@@ -55,19 +61,23 @@ export const fetchProducts = createAsyncThunk(
 export const addToCart = createAsyncThunk(
   "products/addToCart",
   async ({ productId, quantity }: { productId: string; quantity: number }) => {
-    const response = await fetch("https://selva-server.vercel.app/api/products/cart", {
+    const response = await fetch(`${API_URL}/api/products/cart`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: cartHeaders(),
       body: JSON.stringify({ productId, quantity }),
     });
-    return response.json();
+    if (!response.ok) throw new Error("Could not add this item to the cart");
+    return { productId, quantity };
   }
 );
 
 export const removeFromCart = createAsyncThunk(
   "products/removeFromCart",
   async (productId: string) => {
-    await fetch(`https://selva-server.vercel.app/api/cart/${productId}`, { method: "DELETE" });
+    await fetch(`${API_URL}/api/products/cart/${productId}`, {
+      method: "DELETE",
+      headers: cartHeaders(),
+    });
     return productId;
   }
 );
@@ -75,9 +85,9 @@ export const removeFromCart = createAsyncThunk(
 export const toggleWishlist = createAsyncThunk(
   "products/toggleWishlist",
   async (productId: string) => {
-    const response = await fetch("https://selva-server.vercel.app/api/wishlist", {
+    const response = await fetch(`${API_URL}/api/products/wishlist`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: cartHeaders(),
       body: JSON.stringify({ productId }),
     });
     return response.json();
