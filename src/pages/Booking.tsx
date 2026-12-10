@@ -246,7 +246,7 @@ const Booking = () => {
                         </p>
                         <div className="flex items-center justify-between">
                           <span className="text-xl font-bold text-purple-600">
-                            £{service.price}
+                            EGP {service.price}
                           </span>
                           <div className="flex items-center space-x-1 text-gray-500">
                             <Clock className="h-4 w-4" />
@@ -297,7 +297,7 @@ const Booking = () => {
                         {selectedServiceData.name}
                       </h3>
                       <div className="flex items-center space-x-4 text-sm text-gray-600">
-                        <span>£{selectedServiceData.price}</span>
+                        <span>EGP {selectedServiceData.price}</span>
                         <span>{selectedServiceData.duration} minutes</span>
                       </div>
                     </div>
@@ -428,7 +428,7 @@ const Booking = () => {
                   <div className="border-t pt-2 mt-2">
                     <div className="flex justify-between font-semibold">
                       <span>Total:</span>
-                      <span>£{selectedServiceData?.price}</span>
+                      <span>EGP {selectedServiceData?.price}</span>
                     </div>
                   </div>
                 </div>
@@ -599,7 +599,7 @@ const Booking = () => {
                   <div className="flex justify-between">
                     <span>Total:</span>
                     <span className="font-medium">
-                      £{selectedServiceData?.price}
+                      EGP {selectedServiceData?.price}
                     </span>
                   </div>
                 </div>
