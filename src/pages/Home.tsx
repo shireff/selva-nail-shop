@@ -250,7 +250,7 @@ const Home = () => {
                   </div>
                   <p className="text-gray-600 mb-4 line-clamp-2">{service.description}</p>
                   <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold text-purple-600">£{service.price}</span>
+                    <span className="text-2xl font-bold text-purple-600">EGP {service.price}</span>
                     <span className="text-sm text-gray-500">{service.duration} min</span>
                   </div>
                 </div>
