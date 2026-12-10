@@ -84,7 +84,7 @@ const Products = () => {
     {
       icon: Truck,
       title: "Free Delivery",
-      description: "Free delivery on orders over £50",
+      description: "Free delivery on orders over EGP 500",
     },
     {
       icon: Shield,
@@ -354,11 +354,11 @@ const Products = () => {
                     {/* Price */}
                     <div className="flex items-center space-x-2 mb-3">
                       <span className="text-lg font-bold text-gray-900">
-                        £{product.discountPrice || product.price}
+                        EGP {product.discountPrice || product.price}
                       </span>
                       {product.discountPrice && (
                         <span className="text-sm text-gray-500 line-through">
-                          £{product.price}
+                          EGP {product.price}
                         </span>
                       )}
                     </div>
